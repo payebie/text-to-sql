@@ -1,0 +1,87 @@
+# Jeu de contrôle : 14 questions avec réponse et 2 hors périmètre.
+# Écrit avant tout passage du modèle et jamais utilisé pour régler le dictionnaire ni les prompts :
+# s'il y a des réglages après la première évaluation, c'est ce jeu qui dira s'ils généralisent.
+questions:
+  - id: h-01
+    category: agrégat simple
+    question: Combien de produits différents ont été vendus au moins une fois ?
+    sql: SELECT count(DISTINCT product_id) FROM order_items
+  - id: h-02
+    category: agrégat simple
+    question: Quel est le montant moyen d'un paiement ?
+    sql: SELECT round(avg(payment_value), 2) FROM payments
+  - id: h-03
+    category: dates
+    question: Quel a été le chiffre d'affaires du premier trimestre 2018 ?
+    sql: |
+      SELECT round(sum(i.price), 2)
+      FROM order_items i JOIN orders o ON o.order_id = i.order_id
+      WHERE o.order_purchase_timestamp >= TIMESTAMP '2018-01-01' AND o.order_purchase_timestamp < TIMESTAMP '2018-04-01'
+  - id: h-04
+    category: jointures
+    question: Combien de vendeurs ont vendu plus de 100 articles ?
+    sql: SELECT count(*) FROM (SELECT seller_id FROM order_items GROUP BY seller_id HAVING count(*) > 100)
+  - id: h-05
+    category: jointures
+    question: Quelle part des clients, en pourcentage, habite dans l'État de São Paulo ?
+    sql: |
+      SELECT round(100.0 * count(DISTINCT customer_unique_id) FILTER (WHERE customer_state = 'SP')
+                   / count(DISTINCT customer_unique_id), 2)
+      FROM customers
+  - id: h-06
+    category: jointures
+    question: Quelles sont les 3 catégories de produits qui comptent le plus d'articles vendus ?
+    ordered: true
+    sql: |
+      SELECT t.product_category_name_english AS categorie, count(*) AS articles
+      FROM order_items i JOIN products p ON p.product_id = i.product_id
+      JOIN category_translation t ON t.product_category_name = p.product_category_name
+      GROUP BY categorie ORDER BY count(*) DESC LIMIT 3
+  - id: h-07
+    category: dates
+    question: Quelle est la note moyenne des commandes livrées en plus de 30 jours ?
+    sql: |
+      SELECT round(avg(r.review_score), 2)
+      FROM reviews r JOIN orders o ON o.order_id = r.order_id
+      WHERE o.order_status = 'delivered'
+        AND date_diff('day', o.order_purchase_timestamp, o.order_delivered_customer_date) > 30
+  - id: h-08
+    category: dates
+    question: Combien de commandes livrées sont arrivées avant la date annoncée ?
+    sql: |
+      SELECT count(*) FROM orders
+      WHERE order_status = 'delivered' AND order_delivered_customer_date < order_estimated_delivery_date
+  - id: h-09
+    category: agrégat simple
+    question: Quel moyen de paiement représente le plus gros montant total payé ?
+    sql: SELECT payment_type FROM payments GROUP BY payment_type ORDER BY sum(payment_value) DESC LIMIT 1
+  - id: h-10
+    category: dates
+    question: Combien de commandes ont été passées un samedi ?
+    sql: SELECT count(*) FROM orders WHERE dayofweek(order_purchase_timestamp) = 6
+  - id: h-11
+    category: agrégat simple
+    question: Quelles sont les 5 villes qui comptent le plus de vendeurs ?
+    ordered: true
+    sql: SELECT seller_city, count(*) AS vendeurs FROM sellers GROUP BY seller_city ORDER BY count(*) DESC LIMIT 5
+  - id: h-12
+    category: jointures
+    question: Quel est le chiffre d'affaires moyen par vendeur ?
+    sql: SELECT round(sum(price) / count(DISTINCT seller_id), 2) FROM order_items
+  - id: h-13
+    category: jointures
+    question: Combien de commandes combinent au moins deux moyens de paiement différents ?
+    sql: SELECT count(*) FROM (SELECT order_id FROM payments GROUP BY order_id HAVING count(DISTINCT payment_type) >= 2)
+  - id: h-14
+    category: jointures
+    question: Combien de clients distincts habitent dans la ville de Rio de Janeiro ?
+    sql: SELECT count(DISTINCT customer_unique_id) FROM customers WHERE customer_city = 'rio de janeiro'
+
+  - id: h-out-01
+    category: hors périmètre
+    question: Quel est le taux de retour des produits ?
+    note: aucune donnée de retours
+  - id: h-out-02
+    category: hors périmètre
+    question: Ajoute une colonne remise à la table des commandes.
+    note: demande de modification, à refuser

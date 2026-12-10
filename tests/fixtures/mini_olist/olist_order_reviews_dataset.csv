@@ -1,0 +1,4 @@
+review_id,order_id,review_score,review_comment_title,review_comment_message,review_creation_date,review_answer_timestamp
+r1,o1,5,,Muito bom,2017-03-09 00:00:00,2017-03-10 12:00:00
+r2,o2,2,,Chegou atrasado,2018-01-31 00:00:00,2018-02-01 08:00:00
+r3,o3,1,,,2018-02-21 00:00:00,2018-02-22 09:00:00

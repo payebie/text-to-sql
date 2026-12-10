@@ -1,0 +1,108 @@
+# Dictionnaire de données de la base Olist : ce que représente chaque table et chaque colonne,
+# les relations entre tables et les définitions métier retenues.
+# C'est la « couche sémantique » donnée au modèle : une définition se corrige ici, pas dans le prompt.
+
+tables:
+  orders:
+    description: Une ligne par commande passée sur la marketplace Olist (Brésil).
+    columns:
+      order_id: Identifiant de la commande (clé).
+      customer_id: Identifiant client propre à cette commande ; renvoie à customers.customer_id.
+      order_status: Statut de la commande (delivered = livrée, shipped = expédiée, canceled = annulée…).
+      order_purchase_timestamp: Date et heure d'achat. C'est la date de référence d'une commande.
+      order_approved_at: Date et heure de validation du paiement.
+      order_delivered_carrier_date: Date de remise au transporteur.
+      order_delivered_customer_date: Date de livraison au client (vide si la commande n'est pas livrée).
+      order_estimated_delivery_date: Date de livraison annoncée au client au moment de l'achat.
+  order_items:
+    description: Une ligne par article d'une commande. Une commande de deux articles a deux lignes.
+    columns:
+      order_id: Commande à laquelle appartient l'article.
+      order_item_id: Rang de l'article dans la commande (1, 2, 3…).
+      product_id: Produit vendu.
+      seller_id: Vendeur de l'article.
+      shipping_limit_date: Date limite de remise au transporteur pour le vendeur.
+      price: Prix de l'article en réais brésiliens (BRL), hors frais de port.
+      freight_value: Frais de port de l'article en BRL.
+  payments:
+    description: Une ligne par moyen de paiement utilisé pour une commande (une commande peut en combiner plusieurs).
+    columns:
+      order_id: Commande payée.
+      payment_sequential: Numéro du paiement dans la commande.
+      payment_type: Moyen de paiement (credit_card = carte de crédit, boleto = bordereau bancaire, voucher = bon d'achat, debit_card = carte de débit).
+      payment_installments: Nombre de mensualités choisies.
+      payment_value: Montant payé en BRL, frais de port compris.
+  reviews:
+    description: Avis laissés par les clients après une commande. Une commande peut avoir plusieurs avis ; pour compter des commandes, utiliser COUNT(DISTINCT order_id).
+    columns:
+      review_id: Identifiant de l'avis.
+      order_id: Commande évaluée.
+      review_score: Note de 1 à 5.
+      review_comment_title: Titre du commentaire, en portugais (souvent vide).
+      review_comment_message: Commentaire, en portugais (souvent vide).
+      review_creation_date: Date d'envoi du questionnaire de satisfaction.
+      review_answer_timestamp: Date de réponse du client.
+  customers:
+    description: Une ligne par couple commande-client. La même personne a un customer_id différent à chaque commande.
+    columns:
+      customer_id: Identifiant client propre à une commande (clé de jointure avec orders).
+      customer_unique_id: Identifiant de la personne. À utiliser pour compter des clients.
+      customer_zip_code_prefix: Cinq premiers chiffres du code postal.
+      customer_city: Ville du client, en minuscules sans accents.
+      customer_state: État brésilien du client, code à deux lettres (SP = São Paulo, RJ = Rio de Janeiro, MG = Minas Gerais…).
+  sellers:
+    description: Une ligne par vendeur de la marketplace.
+    columns:
+      seller_id: Identifiant du vendeur (clé).
+      seller_zip_code_prefix: Cinq premiers chiffres du code postal.
+      seller_city: Ville du vendeur.
+      seller_state: État brésilien du vendeur, code à deux lettres.
+  products:
+    description: Une ligne par produit. Les noms de colonnes contiennent la faute d'origine « lenght ».
+    columns:
+      product_id: Identifiant du produit (clé).
+      product_category_name: Catégorie en portugais (vide pour 610 produits) ; traduction anglaise dans category_translation.
+      product_name_lenght: Nombre de caractères du nom du produit.
+      product_description_lenght: Nombre de caractères de la description.
+      product_photos_qty: Nombre de photos publiées.
+      product_weight_g: Poids en grammes.
+      product_length_cm: Longueur en centimètres.
+      product_height_cm: Hauteur en centimètres.
+      product_width_cm: Largeur en centimètres.
+  category_translation:
+    description: Traduction des catégories de produits du portugais vers l'anglais. Deux catégories n'ont pas de traduction (pc_gamer, portateis_cozinha_e_preparadores_de_alimentos).
+    columns:
+      product_category_name: Nom portugais de la catégorie.
+      product_category_name_english: Nom anglais de la catégorie.
+  geolocation:
+    description: Coordonnées par préfixe de code postal. Un préfixe a souvent plusieurs lignes.
+    columns:
+      geolocation_zip_code_prefix: Cinq premiers chiffres du code postal.
+      geolocation_lat: Latitude.
+      geolocation_lng: Longitude.
+      geolocation_city: Ville.
+      geolocation_state: État, code à deux lettres.
+
+relations:
+  - orders.customer_id = customers.customer_id
+  - order_items.order_id = orders.order_id
+  - order_items.product_id = products.product_id
+  - order_items.seller_id = sellers.seller_id
+  - payments.order_id = orders.order_id
+  - reviews.order_id = orders.order_id
+  - products.product_category_name = category_translation.product_category_name
+  - customers.customer_zip_code_prefix = geolocation.geolocation_zip_code_prefix (plusieurs lignes par préfixe)
+
+definitions:
+  - "Chiffre d'affaires, ventes ou CA : somme de order_items.price (hors frais de port), toutes commandes confondues sauf si la question précise un statut."
+  - "Montant payé ou encaissé : somme de payments.payment_value (frais de port compris)."
+  - "Nombre de clients : COUNT(DISTINCT customers.customer_unique_id), jamais customer_id."
+  - "Nombre de commandes : COUNT(DISTINCT order_id)."
+  - "Panier moyen : chiffre d'affaires divisé par le nombre de commandes distinctes de order_items."
+  - "Commande livrée : order_status = 'delivered'."
+  - "Délai de livraison : nombre de jours entre order_purchase_timestamp et order_delivered_customer_date (date_diff('day', …)), sur les commandes livrées dont la date de livraison est renseignée."
+  - "Commande en retard : livrée après la date annoncée, soit order_delivered_customer_date > order_estimated_delivery_date."
+  - "Date d'une commande, mois ou année d'une commande : d'après order_purchase_timestamp."
+  - "Catégorie : nom anglais (category_translation.product_category_name_english), sauf si la question demande le nom portugais."
+  - "Note moyenne : moyenne de reviews.review_score."
+  - "Les montants sont en réais brésiliens (BRL). Arrondir les montants et les moyennes à deux décimales."

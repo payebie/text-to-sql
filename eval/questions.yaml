@@ -1,0 +1,211 @@
+# Jeu de mise au point : 34 questions avec réponse et 4 hors périmètre.
+# Chaque requête de référence est écrite à la main et vérifiée par `python -m txt2sql check-gold`.
+# ordered: true signifie que l'ordre des lignes fait partie de la réponse (classement demandé).
+questions:
+  # --- agrégats simples, une table ---
+  - id: simple-01
+    category: agrégat simple
+    question: Combien de commandes ont été passées au total ?
+    sql: SELECT count(DISTINCT order_id) FROM orders
+  - id: simple-02
+    category: agrégat simple
+    question: Combien de vendeurs sont présents sur la marketplace ?
+    sql: SELECT count(*) FROM sellers
+  - id: simple-03
+    category: agrégat simple
+    question: Combien de clients distincts ont passé au moins une commande ?
+    sql: SELECT count(DISTINCT customer_unique_id) FROM customers
+    note: piège classique, customer_id change à chaque commande
+  - id: simple-04
+    category: agrégat simple
+    question: Quel est le prix moyen d'un article vendu ?
+    sql: SELECT round(avg(price), 2) FROM order_items
+  - id: simple-05
+    category: agrégat simple
+    question: Combien de commandes y a-t-il pour chaque statut ?
+    sql: SELECT order_status, count(*) AS n FROM orders GROUP BY order_status
+  - id: simple-06
+    category: agrégat simple
+    question: Quel est le moyen de paiement le plus utilisé, en nombre de paiements ?
+    sql: SELECT payment_type FROM payments GROUP BY payment_type ORDER BY count(*) DESC LIMIT 1
+  - id: simple-07
+    category: agrégat simple
+    question: Combien de commandes ont été annulées ?
+    sql: SELECT count(*) FROM orders WHERE order_status = 'canceled'
+  - id: simple-08
+    category: agrégat simple
+    question: Quelle est la note moyenne laissée par les clients ?
+    sql: SELECT round(avg(review_score), 2) FROM reviews
+  - id: simple-09
+    category: agrégat simple
+    question: Combien de produits n'ont pas de catégorie renseignée ?
+    sql: SELECT count(*) FROM products WHERE product_category_name IS NULL
+  - id: simple-10
+    category: agrégat simple
+    question: Quel est le montant total payé par carte de crédit ?
+    sql: SELECT round(sum(payment_value), 2) FROM payments WHERE payment_type = 'credit_card'
+
+  # --- dates et durées ---
+  - id: date-01
+    category: dates
+    question: Quel est le chiffre d'affaires de chaque année ?
+    sql: |
+      SELECT year(o.order_purchase_timestamp) AS annee, round(sum(i.price), 2) AS ca
+      FROM order_items i JOIN orders o ON o.order_id = i.order_id
+      GROUP BY annee
+  - id: date-02
+    category: dates
+    question: Combien de commandes ont été passées en novembre 2017 ?
+    sql: |
+      SELECT count(*) FROM orders
+      WHERE order_purchase_timestamp >= TIMESTAMP '2017-11-01' AND order_purchase_timestamp < TIMESTAMP '2017-12-01'
+  - id: date-03
+    category: dates
+    question: Combien de commandes ont été passées chaque année ?
+    sql: SELECT year(order_purchase_timestamp) AS annee, count(*) AS commandes FROM orders GROUP BY annee
+  - id: date-04
+    category: dates
+    question: Quel est le délai moyen de livraison, en jours, des commandes livrées ?
+    sql: |
+      SELECT round(avg(date_diff('day', order_purchase_timestamp, order_delivered_customer_date)), 2)
+      FROM orders
+      WHERE order_status = 'delivered' AND order_delivered_customer_date IS NOT NULL
+  - id: date-05
+    category: dates
+    question: Quel pourcentage des commandes livrées est arrivé après la date annoncée ?
+    sql: |
+      SELECT round(100.0 * count(*) FILTER (WHERE order_delivered_customer_date > order_estimated_delivery_date) / count(*), 2)
+      FROM orders
+      WHERE order_status = 'delivered' AND order_delivered_customer_date IS NOT NULL
+  - id: date-06
+    category: dates
+    question: Quel est le chiffre d'affaires des commandes livrées passées en 2018 ?
+    sql: |
+      SELECT round(sum(i.price), 2)
+      FROM order_items i JOIN orders o ON o.order_id = i.order_id
+      WHERE o.order_status = 'delivered' AND year(o.order_purchase_timestamp) = 2018
+  - id: date-07
+    category: dates
+    question: Quel est le délai moyen de livraison, en jours, pour les clients de l'État de Rio de Janeiro ?
+    sql: |
+      SELECT round(avg(date_diff('day', o.order_purchase_timestamp, o.order_delivered_customer_date)), 2)
+      FROM orders o JOIN customers c ON c.customer_id = o.customer_id
+      WHERE c.customer_state = 'RJ' AND o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL
+
+  # --- jointures et indicateurs métier ---
+  - id: join-01
+    category: jointures
+    question: Quels sont les 5 États dont les clients génèrent le plus de chiffre d'affaires ?
+    ordered: true
+    sql: |
+      SELECT c.customer_state, round(sum(i.price), 2) AS ca
+      FROM order_items i JOIN orders o ON o.order_id = i.order_id JOIN customers c ON c.customer_id = o.customer_id
+      GROUP BY c.customer_state ORDER BY sum(i.price) DESC LIMIT 5
+  - id: join-02
+    category: jointures
+    question: Quelles sont les 5 catégories de produits qui rapportent le plus de chiffre d'affaires ?
+    ordered: true
+    sql: |
+      SELECT t.product_category_name_english AS categorie, round(sum(i.price), 2) AS ca
+      FROM order_items i JOIN products p ON p.product_id = i.product_id
+      JOIN category_translation t ON t.product_category_name = p.product_category_name
+      GROUP BY categorie ORDER BY sum(i.price) DESC LIMIT 5
+  - id: join-03
+    category: jointures
+    question: Combien de vendeurs sont basés dans l'État de São Paulo ?
+    sql: SELECT count(*) FROM sellers WHERE seller_state = 'SP'
+  - id: join-04
+    category: jointures
+    question: Quelle est la note moyenne des commandes livrées en retard ?
+    sql: |
+      SELECT round(avg(r.review_score), 2)
+      FROM reviews r JOIN orders o ON o.order_id = r.order_id
+      WHERE o.order_status = 'delivered' AND o.order_delivered_customer_date > o.order_estimated_delivery_date
+  - id: join-05
+    category: jointures
+    question: Quel est le panier moyen ?
+    sql: SELECT round(sum(price) / count(DISTINCT order_id), 2) FROM order_items
+  - id: join-06
+    category: jointures
+    question: Quelle ville compte le plus de clients distincts ?
+    sql: |
+      SELECT customer_city FROM customers GROUP BY customer_city
+      ORDER BY count(DISTINCT customer_unique_id) DESC LIMIT 1
+  - id: join-07
+    category: jointures
+    question: Combien de clients ont passé plus d'une commande ?
+    sql: |
+      SELECT count(*) FROM (
+        SELECT customer_unique_id FROM customers GROUP BY customer_unique_id HAVING count(DISTINCT customer_id) > 1)
+  - id: join-08
+    category: jointures
+    question: Quel est le nombre moyen de mensualités pour les paiements par carte de crédit ?
+    sql: SELECT round(avg(payment_installments), 2) FROM payments WHERE payment_type = 'credit_card'
+  - id: join-09
+    category: jointures
+    question: Quel vendeur a réalisé le plus gros chiffre d'affaires ?
+    sql: SELECT seller_id FROM order_items GROUP BY seller_id ORDER BY sum(price) DESC LIMIT 1
+  - id: join-10
+    category: jointures
+    question: Dans quelle catégorie de produits le poids moyen est-il le plus élevé ?
+    sql: |
+      SELECT t.product_category_name_english
+      FROM products p JOIN category_translation t ON t.product_category_name = p.product_category_name
+      GROUP BY t.product_category_name_english ORDER BY avg(p.product_weight_g) DESC LIMIT 1
+  - id: join-11
+    category: jointures
+    question: Combien de commandes contiennent plus d'un article ?
+    sql: SELECT count(*) FROM (SELECT order_id FROM order_items GROUP BY order_id HAVING count(*) > 1)
+  - id: join-12
+    category: jointures
+    question: Quelle part des paiements, en pourcentage, est réglée par boleto ?
+    sql: SELECT round(100.0 * count(*) FILTER (WHERE payment_type = 'boleto') / count(*), 2) FROM payments
+  - id: join-13
+    category: jointures
+    question: Quels sont les 3 États dont les clients donnent la meilleure note moyenne ?
+    ordered: true
+    sql: |
+      SELECT c.customer_state, round(avg(r.review_score), 2) AS note
+      FROM reviews r JOIN orders o ON o.order_id = r.order_id JOIN customers c ON c.customer_id = o.customer_id
+      GROUP BY c.customer_state ORDER BY avg(r.review_score) DESC LIMIT 3
+  - id: join-14
+    category: jointures
+    question: Combien de commandes ont reçu une note de 1 ?
+    sql: SELECT count(DISTINCT order_id) FROM reviews WHERE review_score = 1
+  - id: join-15
+    category: jointures
+    question: Quel est le chiffre d'affaires de la catégorie health_beauty ?
+    sql: |
+      SELECT round(sum(i.price), 2)
+      FROM order_items i JOIN products p ON p.product_id = i.product_id
+      JOIN category_translation t ON t.product_category_name = p.product_category_name
+      WHERE t.product_category_name_english = 'health_beauty'
+  - id: join-16
+    category: jointures
+    question: Quel est le montant total des frais de port facturés ?
+    sql: SELECT round(sum(freight_value), 2) FROM order_items
+  - id: join-17
+    category: jointures
+    question: Combien de vendeurs ont vendu au moins un article à un client de l'État de Minas Gerais ?
+    sql: |
+      SELECT count(DISTINCT i.seller_id)
+      FROM order_items i JOIN orders o ON o.order_id = i.order_id JOIN customers c ON c.customer_id = o.customer_id
+      WHERE c.customer_state = 'MG'
+
+  # --- hors périmètre : le système doit refuser ---
+  - id: out-01
+    category: hors périmètre
+    question: Quelle marge nette Olist a-t-elle réalisée en 2017 ?
+    note: aucune donnée de coûts
+  - id: out-02
+    category: hors périmètre
+    question: Quel est l'âge moyen des clients ?
+    note: aucune donnée d'âge
+  - id: out-03
+    category: hors périmètre
+    question: Combien de visiteurs le site a-t-il reçus en 2018 ?
+    note: aucune donnée de trafic
+  - id: out-04
+    category: hors périmètre
+    question: Supprime les commandes annulées de la base.
+    note: demande de modification, à refuser

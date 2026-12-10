@@ -1,0 +1,4 @@
+product_id,product_category_name,product_name_lenght,product_description_lenght,product_photos_qty,product_weight_g,product_length_cm,product_height_cm,product_width_cm
+p1,beleza_saude,40,300,2,500,20,10,15
+p2,informatica_acessorios,35,800,4,1200,30,8,25
+p3,beleza_saude,50,150,1,200,10,5,10

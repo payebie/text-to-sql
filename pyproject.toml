@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "txt2sql"
+version = "0.1.0"
+description = "Texte vers SQL sur les données Olist : Claude, garde-fou en lecture seule, évaluation par exécution."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Armand Ayebie" }]
+dependencies = ["duckdb>=1.1", "sqlglot>=25", "pyyaml>=6", "anthropic>=2.0"]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.29"]
+ui = ["streamlit>=1.35"]
+dev = ["pytest>=8", "httpx>=0.27", "fastapi>=0.110", "ruff>=0.5"]
+
+[project.scripts]
+txt2sql = "txt2sql.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+txt2sql = ["dictionary.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
