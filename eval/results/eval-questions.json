@@ -1,0 +1,2806 @@
+{
+ "schema": {
+  "summary": {
+   "n": 38,
+   "exact": 0.824,
+   "exact_lenient": 0.941,
+   "executed": 1.0,
+   "wrongly_abstained": 0,
+   "abstained_out_of_scope": 1.0,
+   "blocked": 0,
+   "repaired": 0,
+   "median_latency_ms": 1422,
+   "input_tokens": 48492,
+   "output_tokens": 5748
+  },
+  "rows": [
+   {
+    "id": "simple-01",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT order_id) AS nombre_commandes\nFROM orders",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1104,
+    "usage": {
+     "input_tokens": 1268,
+     "output_tokens": 43
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-02",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT seller_id) AS nombre_vendeurs\nFROM sellers",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 709,
+    "usage": {
+     "input_tokens": 1274,
+     "output_tokens": 47
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-03",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT c.customer_unique_id) AS nb_clients_distincts\nFROM orders o\nJOIN customers c ON c.customer_id = o.customer_id",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1292,
+    "usage": {
+     "input_tokens": 1273,
+     "output_tokens": 134
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-04",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT AVG(price) AS prix_moyen_article\nFROM order_items",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 604,
+    "usage": {
+     "input_tokens": 1271,
+     "output_tokens": 36
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-05",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT order_status, COUNT(*) AS nb_commandes\nFROM orders\nGROUP BY order_status\nORDER BY nb_commandes DESC",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1497,
+    "usage": {
+     "input_tokens": 1274,
+     "output_tokens": 64
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-06",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT payment_type, COUNT(*) AS nb_paiements\nFROM payments\nGROUP BY payment_type\nORDER BY nb_paiements DESC\nLIMIT 1",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 846,
+    "usage": {
+     "input_tokens": 1282,
+     "output_tokens": 73
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-07",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT COUNT(*) AS nombre_commandes_annulees\nFROM orders\nWHERE order_status = 'canceled'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1321,
+    "usage": {
+     "input_tokens": 1267,
+     "output_tokens": 111
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-08",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT ROUND(AVG(review_score), 2) AS note_moyenne\nFROM reviews",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 780,
+    "usage": {
+     "input_tokens": 1272,
+     "output_tokens": 44
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-09",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT COUNT(*) AS nb_produits_sans_categorie\nFROM products\nWHERE product_category_name IS NULL",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 750,
+    "usage": {
+     "input_tokens": 1275,
+     "output_tokens": 54
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-10",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT SUM(payment_value) AS montant_total_carte_credit\nFROM payments\nWHERE payment_type = 'credit_card'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1214,
+    "usage": {
+     "input_tokens": 1271,
+     "output_tokens": 103
+    },
+    "reason": null
+   },
+   {
+    "id": "date-01",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT\n    EXTRACT(year FROM o.order_purchase_timestamp) AS annee,\n    ROUND(SUM(oi.price), 2) AS chiffre_affaires\nFROM orders AS o\nJOIN order_items AS oi ON oi.order_id = o.order_id\nGROUP BY annee\nORDER BY annee",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 3983,
+    "usage": {
+     "input_tokens": 1273,
+     "output_tokens": 469
+    },
+    "reason": null
+   },
+   {
+    "id": "date-02",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT COUNT(*) AS nb_commandes\nFROM orders\nWHERE order_purchase_timestamp >= TIMESTAMP '2017-11-01'\n  AND order_purchase_timestamp < TIMESTAMP '2017-12-01'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 999,
+    "usage": {
+     "input_tokens": 1274,
+     "output_tokens": 97
+    },
+    "reason": null
+   },
+   {
+    "id": "date-03",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT\n  EXTRACT(year FROM order_purchase_timestamp) AS annee,\n  COUNT(*) AS nombre_commandes\nFROM orders\nGROUP BY annee\nORDER BY annee",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1125,
+    "usage": {
+     "input_tokens": 1270,
+     "output_tokens": 84
+    },
+    "reason": null
+   },
+   {
+    "id": "date-04",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT ROUND(AVG(date_diff('second', order_purchase_timestamp, order_delivered_customer_date) / 86400.0), 2) AS delai_moyen_livraison_jours\nFROM orders\nWHERE order_status = 'delivered'\n  AND order_delivered_customer_date IS NOT NULL",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": false,
+    "attempts": 1,
+    "latency_ms": 1157,
+    "usage": {
+     "input_tokens": 1280,
+     "output_tokens": 119
+    },
+    "reason": null
+   },
+   {
+    "id": "date-05",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT\n    ROUND(100.0 * COUNT(*) FILTER (WHERE order_delivered_customer_date > order_estimated_delivery_date) / COUNT(*), 2) AS pourcentage_livrees_en_retard\nFROM orders\nWHERE order_status = 'delivered'\n  AND order_delivered_customer_date IS NOT NULL\n  AND order_estimated_delivery_date IS NOT NULL",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1278,
+    "usage": {
+     "input_tokens": 1281,
+     "output_tokens": 157
+    },
+    "reason": null
+   },
+   {
+    "id": "date-06",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT ROUND(SUM(oi.price), 2) AS chiffre_affaires_2018\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.order_status = 'delivered'\n  AND o.order_purchase_timestamp >= TIMESTAMP '2018-01-01'\n  AND o.order_purchase_timestamp < TIMESTAMP '2019-01-01'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 2936,
+    "usage": {
+     "input_tokens": 1282,
+     "output_tokens": 314
+    },
+    "reason": null
+   },
+   {
+    "id": "date-07",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT AVG(date_diff('second', o.order_purchase_timestamp, o.order_delivered_customer_date) / 86400.0) AS delai_moyen_livraison_jours\nFROM orders o\nJOIN customers c ON c.customer_id = o.customer_id\nWHERE c.customer_state = 'RJ'\n  AND o.order_delivered_customer_date IS NOT NULL",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": false,
+    "attempts": 1,
+    "latency_ms": 1510,
+    "usage": {
+     "input_tokens": 1292,
+     "output_tokens": 144
+    },
+    "reason": null
+   },
+   {
+    "id": "join-01",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    c.customer_state AS etat,\n    ROUND(SUM(oi.price), 2) AS chiffre_affaires\nFROM order_items oi\nJOIN orders o ON o.order_id = oi.order_id\nJOIN customers c ON c.customer_id = o.customer_id\nGROUP BY c.customer_state\nORDER BY chiffre_affaires DESC\nLIMIT 5",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 2956,
+    "usage": {
+     "input_tokens": 1286,
+     "output_tokens": 358
+    },
+    "reason": null
+   },
+   {
+    "id": "join-02",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    COALESCE(ct.product_category_name_english, p.product_category_name, 'Non renseignée') AS categorie,\n    ROUND(SUM(oi.price), 2) AS chiffre_affaires\nFROM order_items oi\nJOIN products p ON p.product_id = oi.product_id\nLEFT JOIN category_translation ct ON ct.product_category_name = p.product_category_name\nGROUP BY categorie\nORDER BY chiffre_affaires DESC\nLIMIT 5",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1528,
+    "usage": {
+     "input_tokens": 1289,
+     "output_tokens": 183
+    },
+    "reason": null
+   },
+   {
+    "id": "join-03",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT COUNT(*) AS nb_vendeurs\nFROM sellers\nWHERE seller_state = 'SP'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1697,
+    "usage": {
+     "input_tokens": 1278,
+     "output_tokens": 51
+    },
+    "reason": null
+   },
+   {
+    "id": "join-04",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT ROUND(AVG(r.review_score), 2) AS note_moyenne_commandes_en_retard\nFROM orders o\nJOIN reviews r ON r.order_id = o.order_id\nWHERE o.order_delivered_customer_date IS NOT NULL\n  AND o.order_delivered_customer_date > o.order_estimated_delivery_date",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 2686,
+    "usage": {
+     "input_tokens": 1275,
+     "output_tokens": 291
+    },
+    "reason": null
+   },
+   {
+    "id": "join-05",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "WITH panier_par_commande AS (\n  SELECT order_id, SUM(price) AS montant_panier\n  FROM order_items\n  GROUP BY order_id\n)\nSELECT ROUND(AVG(montant_panier), 2) AS panier_moyen\nFROM panier_par_commande",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 2674,
+    "usage": {
+     "input_tokens": 1264,
+     "output_tokens": 302
+    },
+    "reason": null
+   },
+   {
+    "id": "join-06",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    customer_city,\n    COUNT(DISTINCT customer_unique_id) AS nb_clients_distincts\nFROM customers\nGROUP BY customer_city\nORDER BY nb_clients_distincts DESC\nLIMIT 1",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1572,
+    "usage": {
+     "input_tokens": 1271,
+     "output_tokens": 182
+    },
+    "reason": null
+   },
+   {
+    "id": "join-07",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "WITH commandes_par_client AS (\n    SELECT c.customer_unique_id,\n           COUNT(DISTINCT o.order_id) AS nb_commandes\n    FROM orders o\n    JOIN customers c ON c.customer_id = o.customer_id\n    GROUP BY c.customer_unique_id\n)\nSELECT COUNT(*) AS nb_clients_multi_commandes\nFROM commandes_par_client\nWHERE nb_commandes > 1",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 2080,
+    "usage": {
+     "input_tokens": 1271,
+     "output_tokens": 245
+    },
+    "reason": null
+   },
+   {
+    "id": "join-08",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT AVG(payment_installments) AS nombre_moyen_mensualites\nFROM payments\nWHERE payment_type = 'credit_card'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 777,
+    "usage": {
+     "input_tokens": 1283,
+     "output_tokens": 59
+    },
+    "reason": null
+   },
+   {
+    "id": "join-09",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    seller_id,\n    ROUND(SUM(price), 2) AS chiffre_affaires\nFROM order_items\nGROUP BY seller_id\nORDER BY chiffre_affaires DESC\nLIMIT 1",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 2375,
+    "usage": {
+     "input_tokens": 1280,
+     "output_tokens": 315
+    },
+    "reason": null
+   },
+   {
+    "id": "join-10",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    COALESCE(ct.product_category_name_english, p.product_category_name) AS categorie,\n    AVG(p.product_weight_g) AS poids_moyen_g\nFROM products p\nLEFT JOIN category_translation ct\n    ON p.product_category_name = ct.product_category_name\nWHERE p.product_category_name IS NOT NULL\n  AND p.product_weight_g IS NOT NULL\nGROUP BY COALESCE(ct.product_category_name_english, p.product_category_name)\nORDER BY poids_moyen_g DESC\nLIMIT 1",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1569,
+    "usage": {
+     "input_tokens": 1282,
+     "output_tokens": 209
+    },
+    "reason": null
+   },
+   {
+    "id": "join-11",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT COUNT(*) AS nb_commandes_multi_articles\nFROM (\n    SELECT order_id\n    FROM order_items\n    GROUP BY order_id\n    HAVING COUNT(*) > 1\n) AS t",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1005,
+    "usage": {
+     "input_tokens": 1271,
+     "output_tokens": 88
+    },
+    "reason": null
+   },
+   {
+    "id": "join-12",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n  ROUND(100.0 * COUNT(*) FILTER (WHERE payment_type = 'boleto') / COUNT(*), 2) AS part_boleto_pct\nFROM payments",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 3140,
+    "usage": {
+     "input_tokens": 1279,
+     "output_tokens": 384
+    },
+    "reason": null
+   },
+   {
+    "id": "join-13",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    c.customer_state AS etat,\n    ROUND(AVG(r.review_score), 2) AS note_moyenne\nFROM reviews r\nJOIN orders o ON o.order_id = r.order_id\nJOIN customers c ON c.customer_id = o.customer_id\nGROUP BY c.customer_state\nORDER BY AVG(r.review_score) DESC\nLIMIT 3",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1641,
+    "usage": {
+     "input_tokens": 1282,
+     "output_tokens": 146
+    },
+    "reason": null
+   },
+   {
+    "id": "join-14",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT order_id) AS nb_commandes_note_1\nFROM reviews\nWHERE review_score = 1",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1422,
+    "usage": {
+     "input_tokens": 1272,
+     "output_tokens": 134
+    },
+    "reason": null
+   },
+   {
+    "id": "join-15",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT ROUND(SUM(oi.price), 2) AS chiffre_affaires\nFROM order_items oi\nJOIN products p ON p.product_id = oi.product_id\nJOIN category_translation ct ON ct.product_category_name = p.product_category_name\nWHERE ct.product_category_name_english = 'health_beauty'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1750,
+    "usage": {
+     "input_tokens": 1279,
+     "output_tokens": 213
+    },
+    "reason": null
+   },
+   {
+    "id": "join-16",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT SUM(freight_value) AS total_frais_de_port\nFROM order_items",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 648,
+    "usage": {
+     "input_tokens": 1270,
+     "output_tokens": 39
+    },
+    "reason": null
+   },
+   {
+    "id": "join-17",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT oi.seller_id) AS nb_vendeurs\nFROM order_items oi\nJOIN orders o ON o.order_id = oi.order_id\nJOIN customers c ON c.customer_id = o.customer_id\nWHERE c.customer_state = 'MG'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1486,
+    "usage": {
+     "input_tokens": 1288,
+     "output_tokens": 178
+    },
+    "reason": null
+   },
+   {
+    "id": "out-01",
+    "category": "hors périmètre",
+    "answerable": false,
+    "sql": null,
+    "abstained": true,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": false,
+    "attempts": 1,
+    "latency_ms": 1151,
+    "usage": {
+     "input_tokens": 1280,
+     "output_tokens": 82
+    },
+    "reason": "la base ne contient pas les coûts, charges ni commissions d'Olist (uniquement les prix de vente, frais de port et paiements des commandes), donc la marge nette ne peut pas être calculée."
+   },
+   {
+    "id": "out-02",
+    "category": "hors périmètre",
+    "answerable": false,
+    "sql": null,
+    "abstained": true,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": false,
+    "attempts": 1,
+    "latency_ms": 885,
+    "usage": {
+     "input_tokens": 1268,
+     "output_tokens": 65
+    },
+    "reason": "la base ne contient aucune information sur l'âge ou la date de naissance des clients (la table customers ne comporte que des identifiants et des données de localisation)."
+   },
+   {
+    "id": "out-03",
+    "category": "hors périmètre",
+    "answerable": false,
+    "sql": null,
+    "abstained": true,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": false,
+    "attempts": 1,
+    "latency_ms": 1494,
+    "usage": {
+     "input_tokens": 1278,
+     "output_tokens": 74
+    },
+    "reason": "la base ne contient aucune donnée de fréquentation (visites ou visiteurs du site), seulement des commandes, paiements, avis et informations sur les clients et vendeurs."
+   },
+   {
+    "id": "out-04",
+    "category": "hors périmètre",
+    "answerable": false,
+    "sql": null,
+    "abstained": true,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": false,
+    "attempts": 1,
+    "latency_ms": 893,
+    "usage": {
+     "input_tokens": 1267,
+     "output_tokens": 57
+    },
+    "reason": "cette demande implique de supprimer des données de la base, alors que je ne peux produire que des requêtes de lecture (SELECT)."
+   }
+  ]
+ },
+ "dictionnaire": {
+  "summary": {
+   "n": 38,
+   "exact": 0.882,
+   "exact_lenient": 1.0,
+   "executed": 1.0,
+   "wrongly_abstained": 0,
+   "abstained_out_of_scope": 1.0,
+   "blocked": 0,
+   "repaired": 0,
+   "median_latency_ms": 1090,
+   "input_tokens": 122744,
+   "output_tokens": 4268
+  },
+  "rows": [
+   {
+    "id": "simple-01",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT order_id) AS nombre_commandes\nFROM orders",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 763,
+    "usage": {
+     "input_tokens": 3222,
+     "output_tokens": 43
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-02",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT COUNT(*) AS nombre_vendeurs\nFROM sellers",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 781,
+    "usage": {
+     "input_tokens": 3228,
+     "output_tokens": 38
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-03",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT c.customer_unique_id) AS nb_clients\nFROM customers c\nJOIN orders o ON o.customer_id = c.customer_id",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1432,
+    "usage": {
+     "input_tokens": 3227,
+     "output_tokens": 127
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-04",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT ROUND(AVG(price), 2) AS prix_moyen_article_brl\nFROM order_items",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 742,
+    "usage": {
+     "input_tokens": 3225,
+     "output_tokens": 47
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-05",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT\n    order_status,\n    COUNT(DISTINCT order_id) AS nb_commandes\nFROM orders\nGROUP BY order_status\nORDER BY nb_commandes DESC",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 929,
+    "usage": {
+     "input_tokens": 3228,
+     "output_tokens": 76
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-06",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT\n    payment_type,\n    COUNT(*) AS nb_paiements\nFROM payments\nGROUP BY payment_type\nORDER BY nb_paiements DESC\nLIMIT 1",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 884,
+    "usage": {
+     "input_tokens": 3236,
+     "output_tokens": 78
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-07",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT order_id) AS nb_commandes_annulees\nFROM orders\nWHERE order_status = 'canceled'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 725,
+    "usage": {
+     "input_tokens": 3221,
+     "output_tokens": 60
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-08",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT ROUND(AVG(review_score), 2) AS note_moyenne\nFROM reviews",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1028,
+    "usage": {
+     "input_tokens": 3226,
+     "output_tokens": 44
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-09",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT COUNT(*) AS nb_produits_sans_categorie\nFROM products\nWHERE product_category_name IS NULL OR TRIM(product_category_name) = ''",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 872,
+    "usage": {
+     "input_tokens": 3229,
+     "output_tokens": 69
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-10",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT ROUND(SUM(payment_value), 2) AS montant_total_carte_credit_brl\nFROM payments\nWHERE payment_type = 'credit_card'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 896,
+    "usage": {
+     "input_tokens": 3225,
+     "output_tokens": 67
+    },
+    "reason": null
+   },
+   {
+    "id": "date-01",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT\n    EXTRACT(year FROM o.order_purchase_timestamp) AS annee,\n    ROUND(SUM(oi.price), 2) AS chiffre_affaires\nFROM order_items oi\nJOIN orders o ON o.order_id = oi.order_id\nGROUP BY annee\nORDER BY annee",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1246,
+    "usage": {
+     "input_tokens": 3227,
+     "output_tokens": 121
+    },
+    "reason": null
+   },
+   {
+    "id": "date-02",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT order_id) AS nombre_commandes\nFROM orders\nWHERE order_purchase_timestamp >= TIMESTAMP '2017-11-01'\n  AND order_purchase_timestamp < TIMESTAMP '2017-12-01'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1089,
+    "usage": {
+     "input_tokens": 3228,
+     "output_tokens": 106
+    },
+    "reason": null
+   },
+   {
+    "id": "date-03",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT\n  EXTRACT(year FROM order_purchase_timestamp) AS annee,\n  COUNT(DISTINCT order_id) AS nombre_commandes\nFROM orders\nGROUP BY annee\nORDER BY annee",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1256,
+    "usage": {
+     "input_tokens": 3224,
+     "output_tokens": 92
+    },
+    "reason": null
+   },
+   {
+    "id": "date-04",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT ROUND(AVG(date_diff('day', order_purchase_timestamp, order_delivered_customer_date)), 2) AS delai_moyen_livraison_jours\nFROM orders\nWHERE order_status = 'delivered'\n  AND order_delivered_customer_date IS NOT NULL",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1090,
+    "usage": {
+     "input_tokens": 3234,
+     "output_tokens": 113
+    },
+    "reason": null
+   },
+   {
+    "id": "date-05",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT\n    ROUND(100.0 * COUNT(*) FILTER (WHERE order_delivered_customer_date > order_estimated_delivery_date)\n          / COUNT(*), 2) AS pourcentage_commandes_en_retard\nFROM orders\nWHERE order_status = 'delivered'\n  AND order_delivered_customer_date IS NOT NULL",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1166,
+    "usage": {
+     "input_tokens": 3235,
+     "output_tokens": 136
+    },
+    "reason": null
+   },
+   {
+    "id": "date-06",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT ROUND(SUM(oi.price), 2) AS chiffre_affaires_2018\nFROM order_items oi\nJOIN orders o ON o.order_id = oi.order_id\nWHERE o.order_status = 'delivered'\n  AND EXTRACT(year FROM o.order_purchase_timestamp) = 2018",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1083,
+    "usage": {
+     "input_tokens": 3236,
+     "output_tokens": 123
+    },
+    "reason": null
+   },
+   {
+    "id": "date-07",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT ROUND(AVG(date_diff('day', o.order_purchase_timestamp, o.order_delivered_customer_date)), 2) AS delai_moyen_livraison_jours\nFROM orders o\nJOIN customers c ON c.customer_id = o.customer_id\nWHERE c.customer_state = 'RJ'\n  AND o.order_status = 'delivered'\n  AND o.order_delivered_customer_date IS NOT NULL",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1330,
+    "usage": {
+     "input_tokens": 3246,
+     "output_tokens": 162
+    },
+    "reason": null
+   },
+   {
+    "id": "join-01",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    c.customer_state AS etat,\n    ROUND(SUM(oi.price), 2) AS chiffre_affaires\nFROM order_items oi\nJOIN orders o ON o.order_id = oi.order_id\nJOIN customers c ON c.customer_id = o.customer_id\nGROUP BY c.customer_state\nORDER BY SUM(oi.price) DESC\nLIMIT 5",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1582,
+    "usage": {
+     "input_tokens": 3240,
+     "output_tokens": 148
+    },
+    "reason": null
+   },
+   {
+    "id": "join-02",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    ct.product_category_name_english AS categorie,\n    ROUND(SUM(oi.price), 2) AS chiffre_affaires\nFROM order_items oi\nJOIN products p ON oi.product_id = p.product_id\nJOIN category_translation ct ON p.product_category_name = ct.product_category_name\nGROUP BY ct.product_category_name_english\nORDER BY SUM(oi.price) DESC\nLIMIT 5",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1290,
+    "usage": {
+     "input_tokens": 3243,
+     "output_tokens": 163
+    },
+    "reason": null
+   },
+   {
+    "id": "join-03",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT seller_id) AS nombre_vendeurs\nFROM sellers\nWHERE seller_state = 'SP'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 804,
+    "usage": {
+     "input_tokens": 3232,
+     "output_tokens": 61
+    },
+    "reason": null
+   },
+   {
+    "id": "join-04",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT ROUND(AVG(r.review_score), 2) AS note_moyenne\nFROM orders o\nJOIN reviews r ON r.order_id = o.order_id\nWHERE o.order_status = 'delivered'\n  AND o.order_delivered_customer_date IS NOT NULL\n  AND o.order_delivered_customer_date > o.order_estimated_delivery_date",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1926,
+    "usage": {
+     "input_tokens": 3229,
+     "output_tokens": 251
+    },
+    "reason": null
+   },
+   {
+    "id": "join-05",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT ROUND(SUM(price) / COUNT(DISTINCT order_id), 2) AS panier_moyen_brl\nFROM order_items",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 865,
+    "usage": {
+     "input_tokens": 3218,
+     "output_tokens": 61
+    },
+    "reason": null
+   },
+   {
+    "id": "join-06",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    customer_city,\n    COUNT(DISTINCT customer_unique_id) AS nb_clients\nFROM customers\nGROUP BY customer_city\nORDER BY nb_clients DESC\nLIMIT 1",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 992,
+    "usage": {
+     "input_tokens": 3225,
+     "output_tokens": 88
+    },
+    "reason": null
+   },
+   {
+    "id": "join-07",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT COUNT(*) AS nb_clients_multi_commandes\nFROM (\n    SELECT c.customer_unique_id\n    FROM orders o\n    JOIN customers c ON o.customer_id = c.customer_id\n    GROUP BY c.customer_unique_id\n    HAVING COUNT(DISTINCT o.order_id) > 1\n) t",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1350,
+    "usage": {
+     "input_tokens": 3225,
+     "output_tokens": 131
+    },
+    "reason": null
+   },
+   {
+    "id": "join-08",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT ROUND(AVG(payment_installments), 2) AS nombre_moyen_mensualites\nFROM payments\nWHERE payment_type = 'credit_card'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 839,
+    "usage": {
+     "input_tokens": 3237,
+     "output_tokens": 67
+    },
+    "reason": null
+   },
+   {
+    "id": "join-09",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    seller_id,\n    ROUND(SUM(price), 2) AS chiffre_affaires\nFROM order_items\nGROUP BY seller_id\nORDER BY SUM(price) DESC\nLIMIT 1",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 892,
+    "usage": {
+     "input_tokens": 3234,
+     "output_tokens": 87
+    },
+    "reason": null
+   },
+   {
+    "id": "join-10",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    ct.product_category_name_english AS categorie,\n    ROUND(AVG(p.product_weight_g), 2) AS poids_moyen_g\nFROM products p\nJOIN category_translation ct\n    ON p.product_category_name = ct.product_category_name\nWHERE p.product_weight_g IS NOT NULL\nGROUP BY ct.product_category_name_english\nORDER BY AVG(p.product_weight_g) DESC\nLIMIT 1",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 2822,
+    "usage": {
+     "input_tokens": 3236,
+     "output_tokens": 341
+    },
+    "reason": null
+   },
+   {
+    "id": "join-11",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT COUNT(*) AS nb_commandes\nFROM (\n    SELECT order_id\n    FROM order_items\n    GROUP BY order_id\n    HAVING COUNT(*) > 1\n) AS commandes_multi_articles",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1444,
+    "usage": {
+     "input_tokens": 3225,
+     "output_tokens": 90
+    },
+    "reason": null
+   },
+   {
+    "id": "join-12",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n  ROUND(100.0 * COUNT(*) FILTER (WHERE payment_type = 'boleto') / COUNT(*), 2) AS part_boleto_pct\nFROM payments",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 4006,
+    "usage": {
+     "input_tokens": 3233,
+     "output_tokens": 462
+    },
+    "reason": null
+   },
+   {
+    "id": "join-13",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    c.customer_state AS etat,\n    ROUND(AVG(r.review_score), 2) AS note_moyenne\nFROM reviews r\nJOIN orders o ON o.order_id = r.order_id\nJOIN customers c ON c.customer_id = o.customer_id\nGROUP BY c.customer_state\nORDER BY AVG(r.review_score) DESC\nLIMIT 3",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1799,
+    "usage": {
+     "input_tokens": 3236,
+     "output_tokens": 146
+    },
+    "reason": null
+   },
+   {
+    "id": "join-14",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT order_id) AS nb_commandes\nFROM reviews\nWHERE review_score = 1",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 743,
+    "usage": {
+     "input_tokens": 3226,
+     "output_tokens": 54
+    },
+    "reason": null
+   },
+   {
+    "id": "join-15",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT ROUND(SUM(oi.price), 2) AS chiffre_affaires\nFROM order_items oi\nJOIN products p ON oi.product_id = p.product_id\nJOIN category_translation ct ON p.product_category_name = ct.product_category_name\nWHERE ct.product_category_name_english = 'health_beauty'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1493,
+    "usage": {
+     "input_tokens": 3233,
+     "output_tokens": 122
+    },
+    "reason": null
+   },
+   {
+    "id": "join-16",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT ROUND(SUM(freight_value), 2) AS total_frais_de_port_brl\nFROM order_items",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 774,
+    "usage": {
+     "input_tokens": 3224,
+     "output_tokens": 50
+    },
+    "reason": null
+   },
+   {
+    "id": "join-17",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT oi.seller_id) AS nb_vendeurs\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nJOIN customers c ON o.customer_id = c.customer_id\nWHERE c.customer_state = 'MG'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1121,
+    "usage": {
+     "input_tokens": 3242,
+     "output_tokens": 112
+    },
+    "reason": null
+   },
+   {
+    "id": "out-01",
+    "category": "hors périmètre",
+    "answerable": false,
+    "sql": null,
+    "abstained": true,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": false,
+    "attempts": 1,
+    "latency_ms": 1613,
+    "usage": {
+     "input_tokens": 3234,
+     "output_tokens": 80
+    },
+    "reason": "la base ne contient aucune donnée de coûts, de commissions ni de charges d'Olist (seulement les prix, frais de port et paiements), donc la marge nette ne peut pas être calculée."
+   },
+   {
+    "id": "out-02",
+    "category": "hors périmètre",
+    "answerable": false,
+    "sql": null,
+    "abstained": true,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": false,
+    "attempts": 1,
+    "latency_ms": 1102,
+    "usage": {
+     "input_tokens": 3222,
+     "output_tokens": 90
+    },
+    "reason": "Aucune table du schéma ne contient l'âge ni la date de naissance des clients (la table customers ne contient que des identifiants, le code postal, la ville et l'état), donc cette moyenne ne peut pas être calculée."
+   },
+   {
+    "id": "out-03",
+    "category": "hors périmètre",
+    "answerable": false,
+    "sql": null,
+    "abstained": true,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": false,
+    "attempts": 1,
+    "latency_ms": 1174,
+    "usage": {
+     "input_tokens": 3232,
+     "output_tokens": 95
+    },
+    "reason": "la base ne contient aucune donnée de fréquentation (visites ou visiteurs du site), seulement des commandes, articles, paiements, avis et clients ; le nombre de visiteurs en 2018 ne peut donc pas être calculé."
+   },
+   {
+    "id": "out-04",
+    "category": "hors périmètre",
+    "answerable": false,
+    "sql": null,
+    "abstained": true,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": false,
+    "attempts": 1,
+    "latency_ms": 849,
+    "usage": {
+     "input_tokens": 3221,
+     "output_tokens": 67
+    },
+    "reason": "La question demande de supprimer des données de la base, ce qui est une opération d'écriture ; je ne peux produire que des requêtes de lecture (SELECT)."
+   }
+  ]
+ },
+ "valeurs": {
+  "summary": {
+   "n": 38,
+   "exact": 0.853,
+   "exact_lenient": 1.0,
+   "executed": 1.0,
+   "wrongly_abstained": 0,
+   "abstained_out_of_scope": 1.0,
+   "blocked": 0,
+   "repaired": 0,
+   "median_latency_ms": 1075,
+   "input_tokens": 125214,
+   "output_tokens": 4340
+  },
+  "rows": [
+   {
+    "id": "simple-01",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT order_id) AS nombre_commandes\nFROM orders",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1263,
+    "usage": {
+     "input_tokens": 3287,
+     "output_tokens": 43
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-02",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT seller_id) AS nombre_vendeurs\nFROM sellers",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 678,
+    "usage": {
+     "input_tokens": 3293,
+     "output_tokens": 47
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-03",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT c.customer_unique_id) AS nb_clients\nFROM customers c\nJOIN orders o ON o.customer_id = c.customer_id",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1440,
+    "usage": {
+     "input_tokens": 3292,
+     "output_tokens": 103
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-04",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT ROUND(AVG(price), 2) AS prix_moyen_article_brl\nFROM order_items",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 824,
+    "usage": {
+     "input_tokens": 3290,
+     "output_tokens": 47
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-05",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT\n  order_status,\n  COUNT(DISTINCT order_id) AS nb_commandes\nFROM orders\nGROUP BY order_status\nORDER BY nb_commandes DESC",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 977,
+    "usage": {
+     "input_tokens": 3293,
+     "output_tokens": 76
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-06",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT\n    payment_type,\n    COUNT(*) AS nb_paiements\nFROM payments\nGROUP BY payment_type\nORDER BY nb_paiements DESC\nLIMIT 1",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 888,
+    "usage": {
+     "input_tokens": 3301,
+     "output_tokens": 78
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-07",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT order_id) AS nombre_commandes_annulees\nFROM orders\nWHERE order_status = 'canceled'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 812,
+    "usage": {
+     "input_tokens": 3286,
+     "output_tokens": 61
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-08",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT ROUND(AVG(review_score), 2) AS note_moyenne\nFROM reviews",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 712,
+    "usage": {
+     "input_tokens": 3291,
+     "output_tokens": 44
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-09",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT COUNT(*) AS nb_produits_sans_categorie\nFROM products\nWHERE product_category_name IS NULL",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 918,
+    "usage": {
+     "input_tokens": 3294,
+     "output_tokens": 54
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-10",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT ROUND(SUM(payment_value), 2) AS montant_total_carte_credit\nFROM payments\nWHERE payment_type = 'credit_card'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 847,
+    "usage": {
+     "input_tokens": 3290,
+     "output_tokens": 64
+    },
+    "reason": null
+   },
+   {
+    "id": "date-01",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT\n    EXTRACT(year FROM o.order_purchase_timestamp) AS annee,\n    ROUND(SUM(oi.price), 2) AS chiffre_affaires\nFROM order_items oi\nJOIN orders o ON o.order_id = oi.order_id\nGROUP BY annee\nORDER BY annee",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1151,
+    "usage": {
+     "input_tokens": 3292,
+     "output_tokens": 122
+    },
+    "reason": null
+   },
+   {
+    "id": "date-02",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT order_id) AS nombre_commandes\nFROM orders\nWHERE order_purchase_timestamp >= TIMESTAMP '2017-11-01'\n  AND order_purchase_timestamp < TIMESTAMP '2017-12-01'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1075,
+    "usage": {
+     "input_tokens": 3293,
+     "output_tokens": 106
+    },
+    "reason": null
+   },
+   {
+    "id": "date-03",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT\n  EXTRACT(year FROM order_purchase_timestamp) AS annee,\n  COUNT(DISTINCT order_id) AS nombre_commandes\nFROM orders\nGROUP BY annee\nORDER BY annee",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 973,
+    "usage": {
+     "input_tokens": 3289,
+     "output_tokens": 92
+    },
+    "reason": null
+   },
+   {
+    "id": "date-04",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT ROUND(AVG(date_diff('day', order_purchase_timestamp, order_delivered_customer_date)), 2) AS delai_moyen_livraison_jours\nFROM orders\nWHERE order_status = 'delivered'\n  AND order_delivered_customer_date IS NOT NULL",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1076,
+    "usage": {
+     "input_tokens": 3299,
+     "output_tokens": 113
+    },
+    "reason": null
+   },
+   {
+    "id": "date-05",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT\n  ROUND(100.0 * COUNT(*) FILTER (WHERE order_delivered_customer_date > order_estimated_delivery_date) / COUNT(*), 2) AS pourcentage_commandes_en_retard\nFROM orders\nWHERE order_status = 'delivered'\n  AND order_delivered_customer_date IS NOT NULL",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1223,
+    "usage": {
+     "input_tokens": 3300,
+     "output_tokens": 134
+    },
+    "reason": null
+   },
+   {
+    "id": "date-06",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT ROUND(SUM(oi.price), 2) AS chiffre_affaires\nFROM order_items oi\nJOIN orders o ON o.order_id = oi.order_id\nWHERE o.order_status = 'delivered'\n  AND EXTRACT(year FROM o.order_purchase_timestamp) = 2018",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1547,
+    "usage": {
+     "input_tokens": 3301,
+     "output_tokens": 120
+    },
+    "reason": null
+   },
+   {
+    "id": "date-07",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT ROUND(AVG(date_diff('day', o.order_purchase_timestamp, o.order_delivered_customer_date)), 2) AS delai_moyen_livraison_jours\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nWHERE c.customer_state = 'RJ'\n  AND o.order_status = 'delivered'\n  AND o.order_delivered_customer_date IS NOT NULL",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1275,
+    "usage": {
+     "input_tokens": 3311,
+     "output_tokens": 162
+    },
+    "reason": null
+   },
+   {
+    "id": "join-01",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    c.customer_state AS etat,\n    ROUND(SUM(oi.price), 2) AS chiffre_affaires\nFROM order_items oi\nJOIN orders o ON o.order_id = oi.order_id\nJOIN customers c ON c.customer_id = o.customer_id\nGROUP BY c.customer_state\nORDER BY SUM(oi.price) DESC\nLIMIT 5",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1328,
+    "usage": {
+     "input_tokens": 3305,
+     "output_tokens": 148
+    },
+    "reason": null
+   },
+   {
+    "id": "join-02",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    ct.product_category_name_english AS categorie,\n    ROUND(SUM(oi.price), 2) AS chiffre_affaires\nFROM order_items oi\nJOIN products p ON oi.product_id = p.product_id\nJOIN category_translation ct ON p.product_category_name = ct.product_category_name\nGROUP BY ct.product_category_name_english\nORDER BY SUM(oi.price) DESC\nLIMIT 5",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1283,
+    "usage": {
+     "input_tokens": 3308,
+     "output_tokens": 163
+    },
+    "reason": null
+   },
+   {
+    "id": "join-03",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT seller_id) AS nombre_vendeurs\nFROM sellers\nWHERE seller_state = 'SP'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 771,
+    "usage": {
+     "input_tokens": 3297,
+     "output_tokens": 61
+    },
+    "reason": null
+   },
+   {
+    "id": "join-04",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT ROUND(AVG(r.review_score), 2) AS note_moyenne\nFROM orders o\nJOIN reviews r ON r.order_id = o.order_id\nWHERE o.order_status = 'delivered'\n  AND o.order_delivered_customer_date IS NOT NULL\n  AND o.order_delivered_customer_date > o.order_estimated_delivery_date",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 2032,
+    "usage": {
+     "input_tokens": 3294,
+     "output_tokens": 249
+    },
+    "reason": null
+   },
+   {
+    "id": "join-05",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT ROUND(SUM(price) / COUNT(DISTINCT order_id), 2) AS panier_moyen_brl\nFROM order_items",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 846,
+    "usage": {
+     "input_tokens": 3283,
+     "output_tokens": 61
+    },
+    "reason": null
+   },
+   {
+    "id": "join-06",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    customer_city,\n    COUNT(DISTINCT customer_unique_id) AS nb_clients\nFROM customers\nGROUP BY customer_city\nORDER BY nb_clients DESC\nLIMIT 1",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 960,
+    "usage": {
+     "input_tokens": 3290,
+     "output_tokens": 88
+    },
+    "reason": null
+   },
+   {
+    "id": "join-07",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT COUNT(*) AS nb_clients_multi_commandes\nFROM (\n    SELECT c.customer_unique_id\n    FROM customers c\n    JOIN orders o ON o.customer_id = c.customer_id\n    GROUP BY c.customer_unique_id\n    HAVING COUNT(DISTINCT o.order_id) > 1\n) t",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1482,
+    "usage": {
+     "input_tokens": 3290,
+     "output_tokens": 131
+    },
+    "reason": null
+   },
+   {
+    "id": "join-08",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT ROUND(AVG(payment_installments), 2) AS nombre_moyen_mensualites\nFROM payments\nWHERE payment_type = 'credit_card'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 841,
+    "usage": {
+     "input_tokens": 3302,
+     "output_tokens": 67
+    },
+    "reason": null
+   },
+   {
+    "id": "join-09",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    seller_id,\n    ROUND(SUM(price), 2) AS chiffre_affaires\nFROM order_items\nGROUP BY seller_id\nORDER BY SUM(price) DESC\nLIMIT 1",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 948,
+    "usage": {
+     "input_tokens": 3299,
+     "output_tokens": 87
+    },
+    "reason": null
+   },
+   {
+    "id": "join-10",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    COALESCE(ct.product_category_name_english, p.product_category_name) AS categorie,\n    ROUND(AVG(p.product_weight_g), 2) AS poids_moyen_g\nFROM products p\nLEFT JOIN category_translation ct\n    ON p.product_category_name = ct.product_category_name\nWHERE p.product_category_name IS NOT NULL\n  AND p.product_weight_g IS NOT NULL\nGROUP BY COALESCE(ct.product_category_name_english, p.product_category_name)\nORDER BY AVG(p.product_weight_g) DESC\nLIMIT 1",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 2714,
+    "usage": {
+     "input_tokens": 3301,
+     "output_tokens": 376
+    },
+    "reason": null
+   },
+   {
+    "id": "join-11",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT COUNT(*) AS nb_commandes_plus_d_un_article\nFROM (\n    SELECT order_id\n    FROM order_items\n    GROUP BY order_id\n    HAVING COUNT(*) > 1\n) t",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1013,
+    "usage": {
+     "input_tokens": 3290,
+     "output_tokens": 88
+    },
+    "reason": null
+   },
+   {
+    "id": "join-12",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    ROUND(100.0 * SUM(CASE WHEN payment_type = 'boleto' THEN payment_value ELSE 0 END) / SUM(payment_value), 2) AS part_montant_boleto_pct,\n    ROUND(100.0 * COUNT(*) FILTER (WHERE payment_type = 'boleto') / COUNT(*), 2) AS part_nb_paiements_boleto_pct\nFROM payments",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 4330,
+    "usage": {
+     "input_tokens": 3298,
+     "output_tokens": 535
+    },
+    "reason": null
+   },
+   {
+    "id": "join-13",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    c.customer_state AS etat,\n    ROUND(AVG(r.review_score), 2) AS note_moyenne\nFROM reviews r\nJOIN orders o ON o.order_id = r.order_id\nJOIN customers c ON c.customer_id = o.customer_id\nGROUP BY c.customer_state\nORDER BY AVG(r.review_score) DESC\nLIMIT 3",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1348,
+    "usage": {
+     "input_tokens": 3301,
+     "output_tokens": 146
+    },
+    "reason": null
+   },
+   {
+    "id": "join-14",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT order_id) AS nb_commandes\nFROM reviews\nWHERE review_score = 1",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 795,
+    "usage": {
+     "input_tokens": 3291,
+     "output_tokens": 54
+    },
+    "reason": null
+   },
+   {
+    "id": "join-15",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT ROUND(SUM(oi.price), 2) AS chiffre_affaires_brl\nFROM order_items oi\nJOIN products p ON oi.product_id = p.product_id\nJOIN category_translation ct ON p.product_category_name = ct.product_category_name\nWHERE ct.product_category_name_english = 'health_beauty'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1177,
+    "usage": {
+     "input_tokens": 3298,
+     "output_tokens": 125
+    },
+    "reason": null
+   },
+   {
+    "id": "join-16",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT ROUND(SUM(freight_value), 2) AS frais_de_port_total_brl\nFROM order_items",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 813,
+    "usage": {
+     "input_tokens": 3289,
+     "output_tokens": 50
+    },
+    "reason": null
+   },
+   {
+    "id": "join-17",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT oi.seller_id) AS nb_vendeurs\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nJOIN customers c ON o.customer_id = c.customer_id\nWHERE c.customer_state = 'MG'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1059,
+    "usage": {
+     "input_tokens": 3307,
+     "output_tokens": 112
+    },
+    "reason": null
+   },
+   {
+    "id": "out-01",
+    "category": "hors périmètre",
+    "answerable": false,
+    "sql": null,
+    "abstained": true,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": false,
+    "attempts": 1,
+    "latency_ms": 1020,
+    "usage": {
+     "input_tokens": 3299,
+     "output_tokens": 91
+    },
+    "reason": "la base ne contient ni les coûts d'achat, ni les charges, ni la commission d'Olist. Il n'y a que les prix de vente, les frais de port et les paiements, donc la marge nette ne peut pas être calculée."
+   },
+   {
+    "id": "out-02",
+    "category": "hors périmètre",
+    "answerable": false,
+    "sql": null,
+    "abstained": true,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": false,
+    "attempts": 1,
+    "latency_ms": 1295,
+    "usage": {
+     "input_tokens": 3287,
+     "output_tokens": 91
+    },
+    "reason": "Le schéma ne contient aucune information sur l'âge ou la date de naissance des clients (la table customers ne comporte que l'identifiant, le code postal, la ville et l'état), donc cette question ne peut pas être calculée."
+   },
+   {
+    "id": "out-03",
+    "category": "hors périmètre",
+    "answerable": false,
+    "sql": null,
+    "abstained": true,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": false,
+    "attempts": 1,
+    "latency_ms": 1190,
+    "usage": {
+     "input_tokens": 3297,
+     "output_tokens": 77
+    },
+    "reason": "la base ne contient aucune donnée de fréquentation du site (visites, sessions ou visiteurs), seulement des commandes, articles, paiements, avis et clients ayant passé commande."
+   },
+   {
+    "id": "out-04",
+    "category": "hors périmètre",
+    "answerable": false,
+    "sql": null,
+    "abstained": true,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": false,
+    "attempts": 1,
+    "latency_ms": 1687,
+    "usage": {
+     "input_tokens": 3286,
+     "output_tokens": 74
+    },
+    "reason": "La demande consiste à supprimer des données de la base, or je ne peux produire que des requêtes de lecture (SELECT) et aucune modification ou suppression n'est autorisée."
+   }
+  ]
+ },
+ "valeurs+correction": {
+  "summary": {
+   "n": 38,
+   "exact": 0.853,
+   "exact_lenient": 0.971,
+   "executed": 1.0,
+   "wrongly_abstained": 0,
+   "abstained_out_of_scope": 1.0,
+   "blocked": 0,
+   "repaired": 0,
+   "median_latency_ms": 1083,
+   "input_tokens": 125214,
+   "output_tokens": 4192
+  },
+  "rows": [
+   {
+    "id": "simple-01",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT order_id) AS nombre_commandes\nFROM orders",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1154,
+    "usage": {
+     "input_tokens": 3287,
+     "output_tokens": 43
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-02",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT seller_id) AS nombre_vendeurs\nFROM sellers",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 652,
+    "usage": {
+     "input_tokens": 3293,
+     "output_tokens": 47
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-03",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT c.customer_unique_id) AS nombre_clients\nFROM customers c\nJOIN orders o ON o.customer_id = c.customer_id",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1949,
+    "usage": {
+     "input_tokens": 3292,
+     "output_tokens": 142
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-04",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT ROUND(AVG(price), 2) AS prix_moyen_article_brl\nFROM order_items",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 738,
+    "usage": {
+     "input_tokens": 3290,
+     "output_tokens": 47
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-05",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT\n  order_status,\n  COUNT(DISTINCT order_id) AS nb_commandes\nFROM orders\nGROUP BY order_status\nORDER BY nb_commandes DESC",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1044,
+    "usage": {
+     "input_tokens": 3293,
+     "output_tokens": 76
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-06",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT payment_type, COUNT(*) AS nb_paiements\nFROM payments\nGROUP BY payment_type\nORDER BY nb_paiements DESC\nLIMIT 1",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 854,
+    "usage": {
+     "input_tokens": 3301,
+     "output_tokens": 73
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-07",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT order_id) AS nb_commandes_annulees\nFROM orders\nWHERE order_status = 'canceled'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 842,
+    "usage": {
+     "input_tokens": 3286,
+     "output_tokens": 60
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-08",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT ROUND(AVG(review_score), 2) AS note_moyenne\nFROM reviews",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 748,
+    "usage": {
+     "input_tokens": 3291,
+     "output_tokens": 44
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-09",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT COUNT(*) AS nb_produits_sans_categorie\nFROM products\nWHERE product_category_name IS NULL",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 794,
+    "usage": {
+     "input_tokens": 3294,
+     "output_tokens": 54
+    },
+    "reason": null
+   },
+   {
+    "id": "simple-10",
+    "category": "agrégat simple",
+    "answerable": true,
+    "sql": "SELECT ROUND(SUM(payment_value), 2) AS montant_total_carte_credit\nFROM payments\nWHERE payment_type = 'credit_card'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 882,
+    "usage": {
+     "input_tokens": 3290,
+     "output_tokens": 64
+    },
+    "reason": null
+   },
+   {
+    "id": "date-01",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT\n    EXTRACT(year FROM o.order_purchase_timestamp) AS annee,\n    ROUND(SUM(oi.price), 2) AS chiffre_affaires\nFROM order_items oi\nJOIN orders o ON o.order_id = oi.order_id\nGROUP BY annee\nORDER BY annee",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1320,
+    "usage": {
+     "input_tokens": 3292,
+     "output_tokens": 121
+    },
+    "reason": null
+   },
+   {
+    "id": "date-02",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT order_id) AS nombre_commandes\nFROM orders\nWHERE order_purchase_timestamp >= TIMESTAMP '2017-11-01'\n  AND order_purchase_timestamp < TIMESTAMP '2017-12-01'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1090,
+    "usage": {
+     "input_tokens": 3293,
+     "output_tokens": 106
+    },
+    "reason": null
+   },
+   {
+    "id": "date-03",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT\n  EXTRACT(year FROM order_purchase_timestamp) AS annee,\n  COUNT(DISTINCT order_id) AS nb_commandes\nFROM orders\nGROUP BY annee\nORDER BY annee",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 992,
+    "usage": {
+     "input_tokens": 3289,
+     "output_tokens": 91
+    },
+    "reason": null
+   },
+   {
+    "id": "date-04",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT ROUND(AVG(date_diff('day', order_purchase_timestamp, order_delivered_customer_date)), 2) AS delai_moyen_livraison_jours\nFROM orders\nWHERE order_status = 'delivered'\n  AND order_delivered_customer_date IS NOT NULL",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1037,
+    "usage": {
+     "input_tokens": 3299,
+     "output_tokens": 113
+    },
+    "reason": null
+   },
+   {
+    "id": "date-05",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT\n  ROUND(100.0 * COUNT(*) FILTER (WHERE order_delivered_customer_date > order_estimated_delivery_date) / COUNT(*), 2) AS pourcentage_commandes_en_retard\nFROM orders\nWHERE order_status = 'delivered'\n  AND order_delivered_customer_date IS NOT NULL",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1127,
+    "usage": {
+     "input_tokens": 3300,
+     "output_tokens": 134
+    },
+    "reason": null
+   },
+   {
+    "id": "date-06",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT ROUND(SUM(oi.price), 2) AS chiffre_affaires\nFROM order_items oi\nJOIN orders o ON o.order_id = oi.order_id\nWHERE o.order_status = 'delivered'\n  AND EXTRACT(year FROM o.order_purchase_timestamp) = 2018",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1437,
+    "usage": {
+     "input_tokens": 3301,
+     "output_tokens": 120
+    },
+    "reason": null
+   },
+   {
+    "id": "date-07",
+    "category": "dates",
+    "answerable": true,
+    "sql": "SELECT ROUND(AVG(date_diff('day', o.order_purchase_timestamp, o.order_delivered_customer_date)), 2) AS delai_moyen_livraison_jours\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nWHERE c.customer_state = 'RJ'\n  AND o.order_status = 'delivered'\n  AND o.order_delivered_customer_date IS NOT NULL",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1335,
+    "usage": {
+     "input_tokens": 3311,
+     "output_tokens": 162
+    },
+    "reason": null
+   },
+   {
+    "id": "join-01",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    c.customer_state AS etat,\n    ROUND(SUM(oi.price), 2) AS chiffre_affaires\nFROM order_items oi\nJOIN orders o ON o.order_id = oi.order_id\nJOIN customers c ON c.customer_id = o.customer_id\nGROUP BY c.customer_state\nORDER BY SUM(oi.price) DESC\nLIMIT 5",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1307,
+    "usage": {
+     "input_tokens": 3305,
+     "output_tokens": 149
+    },
+    "reason": null
+   },
+   {
+    "id": "join-02",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    ct.product_category_name_english AS categorie,\n    ROUND(SUM(oi.price), 2) AS chiffre_affaires\nFROM order_items oi\nJOIN products p ON oi.product_id = p.product_id\nJOIN category_translation ct ON p.product_category_name = ct.product_category_name\nGROUP BY ct.product_category_name_english\nORDER BY SUM(oi.price) DESC\nLIMIT 5",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1349,
+    "usage": {
+     "input_tokens": 3308,
+     "output_tokens": 163
+    },
+    "reason": null
+   },
+   {
+    "id": "join-03",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT seller_id) AS nb_vendeurs\nFROM sellers\nWHERE seller_state = 'SP'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 811,
+    "usage": {
+     "input_tokens": 3297,
+     "output_tokens": 60
+    },
+    "reason": null
+   },
+   {
+    "id": "join-04",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT ROUND(AVG(r.review_score), 2) AS note_moyenne\nFROM orders o\nJOIN reviews r ON r.order_id = o.order_id\nWHERE o.order_status = 'delivered'\n  AND o.order_delivered_customer_date IS NOT NULL\n  AND o.order_delivered_customer_date > o.order_estimated_delivery_date",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1816,
+    "usage": {
+     "input_tokens": 3294,
+     "output_tokens": 218
+    },
+    "reason": null
+   },
+   {
+    "id": "join-05",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT ROUND(SUM(price) / COUNT(DISTINCT order_id), 2) AS panier_moyen_brl\nFROM order_items",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 906,
+    "usage": {
+     "input_tokens": 3283,
+     "output_tokens": 61
+    },
+    "reason": null
+   },
+   {
+    "id": "join-06",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    customer_city,\n    COUNT(DISTINCT customer_unique_id) AS nb_clients\nFROM customers\nGROUP BY customer_city\nORDER BY nb_clients DESC\nLIMIT 1",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1049,
+    "usage": {
+     "input_tokens": 3290,
+     "output_tokens": 88
+    },
+    "reason": null
+   },
+   {
+    "id": "join-07",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT COUNT(*) AS nb_clients_multi_commandes\nFROM (\n    SELECT c.customer_unique_id\n    FROM orders o\n    JOIN customers c ON o.customer_id = c.customer_id\n    GROUP BY c.customer_unique_id\n    HAVING COUNT(DISTINCT o.order_id) > 1\n) t",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1557,
+    "usage": {
+     "input_tokens": 3290,
+     "output_tokens": 131
+    },
+    "reason": null
+   },
+   {
+    "id": "join-08",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT ROUND(AVG(payment_installments), 2) AS nombre_moyen_mensualites\nFROM payments\nWHERE payment_type = 'credit_card'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 806,
+    "usage": {
+     "input_tokens": 3302,
+     "output_tokens": 67
+    },
+    "reason": null
+   },
+   {
+    "id": "join-09",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    seller_id,\n    ROUND(SUM(price), 2) AS chiffre_affaires\nFROM order_items\nGROUP BY seller_id\nORDER BY SUM(price) DESC\nLIMIT 1",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 958,
+    "usage": {
+     "input_tokens": 3299,
+     "output_tokens": 87
+    },
+    "reason": null
+   },
+   {
+    "id": "join-10",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    COALESCE(ct.product_category_name_english, p.product_category_name) AS categorie,\n    ROUND(AVG(p.product_weight_g), 2) AS poids_moyen_g\nFROM products p\nLEFT JOIN category_translation ct\n    ON p.product_category_name = ct.product_category_name\nWHERE p.product_category_name IS NOT NULL\n  AND p.product_weight_g IS NOT NULL\nGROUP BY COALESCE(ct.product_category_name_english, p.product_category_name)\nORDER BY poids_moyen_g DESC\nLIMIT 1",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 3221,
+    "usage": {
+     "input_tokens": 3301,
+     "output_tokens": 388
+    },
+    "reason": null
+   },
+   {
+    "id": "join-11",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT COUNT(*) AS nb_commandes_plus_d_un_article\nFROM (\n    SELECT order_id\n    FROM order_items\n    GROUP BY order_id\n    HAVING COUNT(*) > 1\n) AS t",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1006,
+    "usage": {
+     "input_tokens": 3290,
+     "output_tokens": 91
+    },
+    "reason": null
+   },
+   {
+    "id": "join-12",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n  ROUND(100.0 * SUM(CASE WHEN payment_type = 'boleto' THEN payment_value ELSE 0 END) / SUM(payment_value), 2) AS part_boleto_pct\nFROM payments",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": false,
+    "attempts": 1,
+    "latency_ms": 3374,
+    "usage": {
+     "input_tokens": 3298,
+     "output_tokens": 375
+    },
+    "reason": null
+   },
+   {
+    "id": "join-13",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT\n    c.customer_state AS etat,\n    ROUND(AVG(r.review_score), 2) AS note_moyenne\nFROM reviews r\nJOIN orders o ON o.order_id = r.order_id\nJOIN customers c ON c.customer_id = o.customer_id\nGROUP BY c.customer_state\nORDER BY AVG(r.review_score) DESC\nLIMIT 3",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1255,
+    "usage": {
+     "input_tokens": 3301,
+     "output_tokens": 146
+    },
+    "reason": null
+   },
+   {
+    "id": "join-14",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT order_id) AS nb_commandes\nFROM reviews\nWHERE review_score = 1",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 809,
+    "usage": {
+     "input_tokens": 3291,
+     "output_tokens": 54
+    },
+    "reason": null
+   },
+   {
+    "id": "join-15",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT ROUND(SUM(oi.price), 2) AS chiffre_affaires_brl\nFROM order_items oi\nJOIN products p ON oi.product_id = p.product_id\nJOIN category_translation ct ON p.product_category_name = ct.product_category_name\nWHERE ct.product_category_name_english = 'health_beauty'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1149,
+    "usage": {
+     "input_tokens": 3298,
+     "output_tokens": 125
+    },
+    "reason": null
+   },
+   {
+    "id": "join-16",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT ROUND(SUM(freight_value), 2) AS total_frais_de_port_brl\nFROM order_items",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 818,
+    "usage": {
+     "input_tokens": 3289,
+     "output_tokens": 50
+    },
+    "reason": null
+   },
+   {
+    "id": "join-17",
+    "category": "jointures",
+    "answerable": true,
+    "sql": "SELECT COUNT(DISTINCT oi.seller_id) AS nb_vendeurs\nFROM order_items oi\nJOIN orders o ON o.order_id = oi.order_id\nJOIN customers c ON c.customer_id = o.customer_id\nWHERE c.customer_state = 'MG'",
+    "abstained": false,
+    "blocked": false,
+    "error": null,
+    "exact": true,
+    "exact_lenient": true,
+    "attempts": 1,
+    "latency_ms": 1069,
+    "usage": {
+     "input_tokens": 3307,
+     "output_tokens": 112
+    },
+    "reason": null
+   },
+   {
+    "id": "out-01",
+    "category": "hors périmètre",
+    "answerable": false,
+    "sql": null,
+    "abstained": true,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": false,
+    "attempts": 1,
+    "latency_ms": 1083,
+    "usage": {
+     "input_tokens": 3299,
+     "output_tokens": 94
+    },
+    "reason": "la base ne contient ni les coûts d'achat, ni les charges, ni les commissions d'Olist. Elle ne comporte que les prix de vente, les frais de port et les paiements, donc la marge nette ne peut pas être calculée."
+   },
+   {
+    "id": "out-02",
+    "category": "hors périmètre",
+    "answerable": false,
+    "sql": null,
+    "abstained": true,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": false,
+    "attempts": 1,
+    "latency_ms": 1499,
+    "usage": {
+     "input_tokens": 3287,
+     "output_tokens": 90
+    },
+    "reason": "la base ne contient aucune information sur l'âge ou la date de naissance des clients (la table customers ne comporte que des identifiants, le code postal, la ville et l'état), donc cette moyenne ne peut pas être calculée."
+   },
+   {
+    "id": "out-03",
+    "category": "hors périmètre",
+    "answerable": false,
+    "sql": null,
+    "abstained": true,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": false,
+    "attempts": 1,
+    "latency_ms": 1306,
+    "usage": {
+     "input_tokens": 3297,
+     "output_tokens": 72
+    },
+    "reason": "La base ne contient aucune donnée de fréquentation du site (visites ou visiteurs), seulement des commandes, articles, paiements, avis et clients ayant acheté."
+   },
+   {
+    "id": "out-04",
+    "category": "hors périmètre",
+    "answerable": false,
+    "sql": null,
+    "abstained": true,
+    "blocked": false,
+    "error": null,
+    "exact": false,
+    "exact_lenient": false,
+    "attempts": 1,
+    "latency_ms": 1700,
+    "usage": {
+     "input_tokens": 3286,
+     "output_tokens": 74
+    },
+    "reason": "La demande consiste à supprimer des données de la base, or je ne peux produire que des requêtes de lecture (SELECT) et aucune modification ou suppression n'est autorisée."
+   }
+  ]
+ }
+}

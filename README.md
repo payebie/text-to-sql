@@ -48,9 +48,28 @@ flowchart LR
 | Réponse | Une phrase rédigée par Claude Haiku à partir du tableau | Le chiffre vient de la base, le modèle ne fait que le formuler. |
 | Orchestration | Python simple, sans framework | Chaque étape reste lisible, testable et mesurable. |
 
-## Résultats
+## Résultats mesurés
 
-La première évaluation est à lancer avec une clé Anthropic (voir plus bas). Les tableaux seront publiés ici, avec le détail question par question dans `eval/results/`.
+Mesures du 10 décembre 2026, un passage par configuration, génération par Claude Sonnet. Détail question par question dans [`eval/results/`](eval/results/).
+
+**Exactitude d'exécution** (stricte / tolérante, voir la définition plus bas) :
+
+| Configuration | Mise au point (34 questions) | Contrôle (14 questions) | Jetons en entrée par question |
+|---|---|---|---|
+| schema | 82 % / 94 % | 79 % / 86 % | ≈ 1 300 |
+| dictionnaire | 88 % / **100 %** | 93 % / **100 %** | ≈ 3 200 |
+| valeurs | 85 % / 100 % | 93 % / 100 % | ≈ 3 300 |
+| valeurs+correction | 85 % / 97 % | 93 % / 100 % | ≈ 3 300 |
+
+Sur les 6 questions hors périmètre (marge, âge des clients, trafic du site, taux de retour, et deux demandes de modification de la base), les 6 sont refusées dans les quatre configurations. Toutes les requêtes générées passent le garde-fou et s'exécutent du premier coup. Latence médiane : 1,1 à 1,3 s par question avec le dictionnaire.
+
+**Lecture**
+
+- **Le dictionnaire fait la différence, surtout sur des questions jamais vues.** Sans lui, le modèle fait des choix plausibles mais différents de la définition retenue : il calcule un délai de livraison en jours fractionnaires plutôt qu'en jours calendaires, ou retire de lui-même les commandes annulées du chiffre d'affaires. Avec lui, le jeu de contrôle passe de 12 à 14 réponses justes sur 14 en mesure tolérante. Le coût : 2,5 fois plus de jetons en entrée.
+- **Les valeurs des colonnes n'apportent rien de mesurable ici.** Les questions utilisent des valeurs que le modèle devine (`delivered`, `credit_card`) ; elles serviraient sur des codes moins évidents.
+- **La correction après erreur ne s'est jamais déclenchée**, faute d'erreur à corriger. L'écart entre « valeurs » et « valeurs+correction » sur le jeu de mise au point vient de la variabilité du modèle : à la question « Quelle part des paiements est réglée par boleto ? », il a répondu une fois en nombre de paiements, une fois en montant. La question était ambiguë.
+- **Les écarts stricts restants sont de forme**, pas de fond : à « Quel moyen de paiement est le plus utilisé ? », le modèle renvoie le moyen et son nombre de paiements, la référence seulement le moyen.
+- **Ce jeu de questions est trop facile pour départager les meilleures configurations** : elles atteignent 100 % en mesure tolérante. La prochaine étape est un jeu plus difficile (calculs en plusieurs étapes, fonctions de fenêtre, formulations ambiguës) et plusieurs passages par configuration.
 
 ## Démarrage
 
@@ -106,7 +125,7 @@ Les tests vérifient que le garde-fou refuse notamment : plusieurs instructions 
 
 ## Limites
 
-- Un seul annotateur et une cinquantaine de questions : les écarts de quelques points ne sont pas significatifs.
+- Un seul annotateur, 48 questions avec réponse et un seul passage par configuration : sur le jeu de contrôle, une question pèse 7 points, et le modèle ne répond pas toujours de la même façon. Les écarts de quelques points ne sont pas significatifs.
 - La comparaison par exécution peut juger fausse une réponse correcte présentée autrement (un mois en texte plutôt qu'en date, un pourcentage plutôt qu'une fraction) ; les questions ont été formulées pour limiter ces cas.
 - Les définitions métier sont des choix : le chiffre d'affaires exclut les frais de port, par exemple. D'autres choix donneraient d'autres chiffres.
 - L'API n'a ni authentification ni limitation de débit : elle est prévue pour une démonstration locale.
